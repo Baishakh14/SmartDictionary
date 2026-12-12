@@ -23,7 +23,7 @@ builder.Services.AddCors(options =>
 
 // 1. Register Services
 
-var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
+var connectionString = builder.Configuration.GetConnectionString("CloudConnection");
 
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseMySql(
