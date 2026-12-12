@@ -1,0 +1,6 @@
+@SmartDictionary_HostAddress = http://localhost:5075
+
+GET {{SmartDictionary_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
