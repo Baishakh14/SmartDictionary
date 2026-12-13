@@ -1,0 +1,125 @@
+
+/* Page Background */
+body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #0b1719;
+    color: #e8f5f2;
+    font-family: Arial, sans-serif;
+}
+
+/* Main Dictionary Container */
+main {
+    width: 90%;
+    max-width: 600px;
+    margin: 80px auto;
+    padding: 30px;
+    background-color: #142729;
+    border-radius: 15px;
+}
+
+/* Dictionary Heading */
+h1 {
+    text-align: center;
+    font-size: 32px;
+    color: #4de0bd;
+    margin-bottom: 10px;
+}
+
+/* Dictionary Description */
+main > p {
+    text-align: center;
+    color: #a9c5bf;
+    font-size: 16px;
+    margin-bottom: 30px;
+}
+
+/* Search Input */
+.search-area input {
+    width: 100%;
+    padding: 14px;
+    font-size: 16px;
+    border: 1px solid #315451;
+    border-radius: 8px;
+    background-color: #0b1719;
+    color: #ffffff;
+    outline: none;
+    box-sizing: border-box;
+}
+
+/* Input Focus Effect */
+.search-area input:focus {
+    border-color: #4de0bd;
+}
+
+/* Search Button */
+.search-area button {
+    width: 100%;
+    margin-top: 12px;
+    padding: 12px;
+    font-size: 16px;
+    background-color: #4de0bd;
+    color: #0b1719;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* Search Button Hover Effect */
+.search-area button:hover {
+    background-color: #35c9a7;
+}
+
+/* Word Suggestion Box */
+#suggestionBox {
+    margin-top: 10px;
+    background-color: #0b1719;
+    border-radius: 8px;
+}
+
+/* Word Meaning Box */
+#meaningBox {
+    margin-top: 25px;
+    padding: 20px;
+    background-color: #0b1719;
+    border: 1px solid #315451;
+    border-radius: 10px;
+}
+
+/* Meaning Heading */
+#meaningBox h2 {
+    color: #4de0bd;
+    font-size: 22px;
+    margin-top: 0;
+}
+
+/* Bangla Meaning Text */
+#meaningText {
+    color: #e8f5f2;
+    font-size: 18px;
+}
+/* Individual Word Suggestion */
+.suggestion-item {
+    padding: 12px;
+    color: #e8f5f2;
+    cursor: pointer;
+}
+
+/* Suggestion Hover Effect */
+.suggestion-item:hover {
+    background-color: #142729;
+    color: #4de0bd;
+}
+
+/* Mobile Responsive Design */
+@media (max-width: 600px) {
+    main {
+        width: auto;
+        margin: 30px 15px;
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 26px;
+    }
+}

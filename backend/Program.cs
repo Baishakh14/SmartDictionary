@@ -34,6 +34,11 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 builder.Services.AddScoped<WordServices>();
 builder.Services.AddSingleton<Trie>();
 var app = builder.Build();
+
+app.UseHttpsRedirection();
+app.UseDefaultFiles();
+app.UseStaticFiles();
+
 app.UseCors("AllowFrontend");
 var trie = app.Services.GetRequiredService<Trie>(); /// trie class;
 var wordService = app.Services.CreateScope();
@@ -53,7 +58,7 @@ WordController.mapWord(app);
 
 // 2. Configure Middleware
 
-app.UseHttpsRedirection();
+// app.UseHttpsRedirection();
 
 
             /// Adding file to database;
