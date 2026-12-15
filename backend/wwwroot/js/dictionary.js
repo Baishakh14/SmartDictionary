@@ -39,7 +39,7 @@ wordInput.addEventListener("input", function () {
     // Wait 300ms before searching
     debounceTimer = setTimeout(async function () {
 
-        const response = await fetch(`/api/word/suggestion?s=${encodeURIComponent(word)}`);
+        const response = await fetch(`http://localhost:5075/api/word/suggestion?s=${word}`);
         const words = await response.json();
         showSuggestions(words);
 
@@ -80,7 +80,7 @@ function showSuggestions(words) {
 // =======================================
 async function searchWord(word) {
   try {
-        const response = await fetch(`/api/word/find?s=${encodeURIComponent(word)}`);
+        const response = await fetch(`http://localhost:5075/api/word/find?s=${word}`);
         // Check if request failed
         if (!response.ok) {
             meaningText.innerText = "Word Not Found";

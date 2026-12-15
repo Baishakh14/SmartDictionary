@@ -1,0 +1,116 @@
+
+/* ===============================
+   BACKEND HIGHLIGHTS
+================================ */
+
+.backend-section {
+    padding: 70px 5%;
+    text-align: center;
+    background-color: var(--bg-color);
+    transform: translateY(-100px);
+}
+
+/* Section Heading */
+.backend-section h2 {
+    color: var(--primary-color);
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+/* Section Description */
+.backend-section .section-description {
+    color: var(--muted-color);
+    font-size: 16px;
+    max-width: 750px;
+    margin: 0 auto;
+    line-height: 1.7;
+}
+
+/* Backend Cards Grid */
+.backend-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    max-width: 1100px;
+    margin: 40px auto 0;
+}
+
+/* Individual Card */
+.backend-card {
+    padding: 30px 20px;
+    background-color: var(--card-color);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    text-align: center;
+    transition: 0.3s ease;
+}
+
+/* Card Hover Effect */
+.backend-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--primary-color);
+    box-shadow: 0 8px 25px rgba(0, 255, 200, 0.08);
+}
+
+/* Icon Container */
+.backend-icon {
+    width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 18px;
+    color: var(--primary-color);
+}
+
+/* Lucide Icons */
+.backend-icon svg {
+    width: 32px;
+    height: 32px;
+    stroke-width: 1.8;
+}
+
+/* Card Heading */
+.backend-card h3 {
+    color: var(--primary-color);
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+
+/* Card Description */
+.backend-card p {
+    color: var(--muted-color);
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* ===============================
+   RESPONSIVE DESIGN
+================================ */
+
+@media (max-width: 900px) {
+    .backend-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+}
+
+@media (max-width: 600px) {
+    .backend-section {
+        padding: 50px 5%;
+    }
+
+    .backend-section h2 {
+        font-size: 26px;
+    }
+
+    .backend-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .backend-card {
+        padding: 25px 18px;
+    }
+}

@@ -1,0 +1,46 @@
+
+/* ===============================
+   ABOUT PROJECT
+================================ */
+
+.about-section {
+    max-width: 850px;
+    text-align: center;
+    transform: translateY(-100px);
+}
+
+/* About Description */
+.about-section > p {
+    color: rgb(220, 229, 237);
+    transform: translateY(-10px);
+    max-width: 750px;
+    margin: 25px auto;
+    color: var(--muted-color);
+    font-size: 20px;
+    line-height: 1.9;
+}
+
+/* GitHub Project Link */
+.project-link {
+    transform: translateY(-20px);
+    display: inline-block;
+    margin-top: 15px;
+    padding: 12px 24px;
+    border: 1px solid var(--primary-color);
+    border-radius: 8px;
+    color: var(--primary-color);
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.project-link:hover {
+    background-color: var(--primary-color);
+    color: var(--bg-color);
+}
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+    .about-section > p {
+        font-size: 14px;
+    }
+}
