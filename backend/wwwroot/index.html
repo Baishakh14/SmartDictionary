@@ -5,303 +5,805 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>SmartDictionary - Words Made Smarter</title>
+    <title>SmartDictionary — English to Bangla, Powered by Trie</title>
+    <meta name="description"
+        content="SmartDictionary is a fast English-to-Bangla dictionary powered by an in-memory Trie data structure. Instant lookups, live prefix suggestions, and Bangla meanings.">
+    <meta name="theme-color" content="#060f11">
 
+    <!-- Open Graph / Social -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="SmartDictionary — Words Made Smarter">
+    <meta property="og:description"
+        content="Explore English words, discover Bangla meanings, and experience O(L) Trie-powered search.">
+    <meta property="og:url" content="https://smartdictionary.onrender.com/">
+    <meta name="twitter:card" content="summary">
+
+    <!-- Favicon -->
+    <link rel="icon"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230a1b1d'/%3E%3Cpath d='M18 20a5 5 0 0 1 5-5h23v34H23a5 5 0 0 0-5 5V20z' fill='none' stroke='%234de0bd' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M18 49a5 5 0 0 1 5-5h23' fill='none' stroke='%234de0bd' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Styles -->
     <link rel="stylesheet" href="css/common.css">
     <link rel="stylesheet" href="css/navbar.css">
     <link rel="stylesheet" href="css/hero.css">
     <link rel="stylesheet" href="css/features.css">
     <link rel="stylesheet" href="css/tech-stack.css">
     <link rel="stylesheet" href="css/backend-highlights.css">
+    <link rel="stylesheet" href="css/under-the-hood.css">
     <link rel="stylesheet" href="css/about.css">
     <link rel="stylesheet" href="css/footer.css">
-    
 </head>
 
 <body>
 
     <!-- ================= NAVBAR ================= -->
-    <header class="navbar">
-        <a href="#" class="logo">
-            <img src="image/bangla-meaning.png" alt="SmartDictionary Logo">
-            SmartDictionary
-        </a>
+    <header class="navbar" id="navbar">
+        <div class="nav-inner">
+            <a href="#home" class="brand" aria-label="SmartDictionary home">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                    </svg>
+                </span>
+                Smart<em>Dictionary</em>
+            </a>
 
-        <nav>
-            <a href="#home">Home</a>
-            <a href="#features">Features</a>
-            <a href="#tech-stack">Tech Stack</a>
-            <a href="#about">About</a>
-        </nav>
+            <nav class="nav-links" id="navLinks" aria-label="Primary">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#features" class="nav-link">Features</a>
+                <a href="#tech-stack" class="nav-link">Tech Stack</a>
+                <a href="#under-the-hood" class="nav-link">Under the Hood</a>
+                <a href="#about" class="nav-link">About</a>
+            </nav>
 
-        <a href="https://github.com/Baishakh14/SmartDictionary" target="_blank" class="github-link">
-            GitHub ↗
-        </a>
+            <div class="nav-actions">
+                <a href="https://github.com/Baishakh14/SmartDictionary" target="_blank" rel="noopener"
+                    class="github-link" aria-label="View source on GitHub">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path
+                            d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.16-.02-2.1-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 2.89-.39c.98 0 1.97.13 2.89.39 2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.7 5.38-5.26 5.67.41.36.78 1.06.78 2.14 0 1.54-.01 2.79-.01 3.17 0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z" />
+                    </svg>
+                    <span class="github-label">GitHub</span>
+                </a>
+
+                <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle navigation menu"
+                    aria-expanded="false" aria-controls="navLinks">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
     </header>
 
-
-    <!-- ================= HERO & SEARCH ================= -->
     <main>
 
+        <!-- ================= HERO & SEARCH ================= -->
         <section class="hero" id="home">
+            <div class="hero-inner">
 
-            <div class="hero-content">
+                <span class="hero-badge">
+                    <span class="pulse-dot" aria-hidden="true"></span>
+                    Trie-Powered &middot; O(L) Lookup
+                </span>
 
-                <span class="hero-tag">⚡ C# Trie Powered</span>
+                <h1>Words Made <span class="gradient-text">Smarter.</span></h1>
 
-                <h1>Words Made <span>Smarter.</span></h1>
-
-                <p>
-                    Explore English words, discover Bangla meanings,
-                    and experience Trie-powered search.
+                <p class="hero-sub">
+                    Search English words, discover their Bangla meanings, and feel how fast an in-memory Trie can be —
+                    <span class="bn">বাংলা অর্থ, এক নিমিষে।</span>
                 </p>
 
-                <!-- Existing Search System -->
-                <div class="search-area">
-                    <input type="text" id="wordInput" placeholder="Search for an English word...">
+                <!-- Search -->
+                <div class="search-shell" id="searchShell">
+                    <div class="search-bar">
+                        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="11" cy="11" r="7" />
+                            <path d="m20 20-3.6-3.6" />
+                        </svg>
 
-                    <button id="searchButton">Search →</button>
+                        <input type="text" id="wordInput" placeholder="Search for an English word..."
+                            autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Search English word"
+                            role="combobox" aria-autocomplete="list" aria-controls="suggestionBox"
+                            aria-expanded="false" />
+
+                        <button type="button" id="clearButton" class="clear-btn" aria-label="Clear search" hidden>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                                stroke-linecap="round" aria-hidden="true">
+                                <path d="M18 6 6 18M6 6l12 12" />
+                            </svg>
+                        </button>
+
+                        <kbd class="search-kbd" title="Focus search">Ctrl K</kbd>
+
+                        <button type="button" id="searchButton" class="search-btn">
+                            <span class="btn-label">Search</span>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M5 12h14" />
+                                <path d="m13 6 6 6-6 6" />
+                            </svg>
+                        </button>
+                    </div>
+
+                    <div id="suggestionBox" class="suggestion-box" role="listbox" aria-label="Word suggestions" hidden>
+                    </div>
                 </div>
 
-                <!-- Existing Suggestions -->
-                <div id="suggestionBox"></div>
+                <p class="search-hint" id="searchHint" role="alert" hidden></p>
 
-                <!-- Existing Meaning Display -->
-                <div id="meaningBox">
-                    <h2>Meaning</h2>
-                    <p id="meaningText">
-                        Your Bangla meaning will appear here.
-                    </p>
+                <!-- Example chips -->
+                <div class="quick-row" aria-label="Example searches">
+                    <span class="quick-label">Try</span>
+                    <button type="button" class="chip example-chip" data-word="serendipity">serendipity</button>
+                    <button type="button" class="chip example-chip" data-word="ephemeral">ephemeral</button>
+                    <button type="button" class="chip example-chip" data-word="resilient">resilient</button>
+                    <button type="button" class="chip example-chip" data-word="luminous">luminous</button>
+                    <button type="button" class="chip example-chip" data-word="ambiguity">ambiguity</button>
+                </div>
+
+                <!-- Recent searches -->
+                <div class="quick-row recent-row" id="recentRow" hidden>
+                    <span class="quick-label">Recent</span>
+                    <div class="chips" id="recentChips"></div>
+                    <button type="button" class="clear-recent" id="clearRecent">Clear</button>
+                </div>
+
+                <!-- Meaning Card -->
+                <article class="meaning-card" id="meaningBox" hidden aria-live="polite">
+                    <div class="meaning-head">
+                        <div>
+                            <span class="meaning-eyebrow" id="meaningEyebrow">Bangla Meaning</span>
+                            <h2 class="meaning-word" id="meaningWord"></h2>
+                        </div>
+                        <button type="button" class="icon-btn" id="copyButton" aria-label="Copy meaning">
+                            <svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="9" y="9" width="11" height="11" rx="2" />
+                                <path d="M5 15V5a2 2 0 0 1 2-2h10" />
+                            </svg>
+                            <span id="copyLabel">Copy</span>
+                        </button>
+                    </div>
+
+                    <div class="meaning-meta" id="meaningMeta">
+                        <span class="meta-badge"><i aria-hidden="true"></i> Trie &middot; O(L)</span>
+                        <span class="meta-badge" id="timeBadge">Measuring…</span>
+                    </div>
+
+                    <p class="meaning-text" id="meaningText"></p>
+                </article>
+
+                <!-- Stats -->
+                <div class="hero-stats">
+                    <div class="stat">
+                        <strong>25,000+</strong>
+                        <span>English words</span>
+                    </div>
+                    <div class="stat">
+                        <strong>O(L)</strong>
+                        <span>Lookup time</span>
+                    </div>
+                    <div class="stat">
+                        <strong>10</strong>
+                        <span>Live suggestions</span>
+                    </div>
+                    <div class="stat">
+                        <strong>100%</strong>
+                        <span>In-memory Trie</span>
+                    </div>
                 </div>
 
             </div>
-
         </section>
 
-
-        <!-- ================= KEY FEATURES ================= -->
-        <section class="features-section" id="features">
-
-            <h2>Key Features</h2>
-            <p class="section-description">
-                Powerful features for a smarter dictionary experience.
-            </p>
+        <!-- ================= FEATURES ================= -->
+        <section class="section features-section" id="features">
+            <div class="section-head reveal">
+                <span class="section-eyebrow">Features</span>
+                <h2>Built for <span class="gradient-text">instant discovery</span></h2>
+                <p class="section-description">
+                    Every interaction is designed around speed — from the first keystroke to the final Bangla meaning.
+                </p>
+            </div>
 
             <div class="features-grid">
 
-                <div class="feature-card">
-                    <img src="image/instant-search.png" alt="Instant Search" class="feature-image">
+                <!-- Instant Search -->
+                <article class="feature-card reveal">
+                    <div class="feature-visual" aria-hidden="true">
+                        <div class="mini-window">
+                            <div class="mini-search">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                                    stroke-linecap="round">
+                                    <circle cx="11" cy="11" r="7" />
+                                    <path d="m20 20-3.6-3.6" />
+                                </svg>
+                                <span id="typingWord">serendipity</span>
+                                <span class="caret"></span>
+                            </div>
+                            <div class="mini-result">
+                                <span class="mini-tag">Bangla</span>
+                                <span class="mini-bn" id="typingMeaning">আকস্মিক সৌভাগ্য</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z" />
+                        </svg>
+                    </div>
                     <h3>Instant Search</h3>
-                    <p>Find English words quickly and easily.</p>
-                </div>
+                    <p>Find English words and their Bangla meanings in a single keystroke-fast lookup.</p>
+                </article>
 
-                <div class="feature-card">
-                    <img src="image/prefix-suggestions.png" alt="Prefix Suggestions" class="feature-image">
+                <!-- Prefix Suggestions -->
+                <article class="feature-card reveal">
+                    <div class="feature-visual" aria-hidden="true">
+                        <div class="suggestion-mock">
+                            <div class="mock-input">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                                    stroke-linecap="round">
+                                    <circle cx="11" cy="11" r="7" />
+                                    <path d="m20 20-3.6-3.6" />
+                                </svg>
+                                <span><span class="match">res</span></span>
+                            </div>
+                            <div class="mock-list">
+                                <div class="mock-item active">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M5 12h14" />
+                                        <path d="m13 6 6 6-6 6" />
+                                    </svg>
+                                    <span><span class="match">res</span>ilient</span>
+                                </div>
+                                <div class="mock-item">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M5 12h14" />
+                                        <path d="m13 6 6 6-6 6" />
+                                    </svg>
+                                    <span><span class="match">res</span>olve</span>
+                                </div>
+                                <div class="mock-item">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M5 12h14" />
+                                        <path d="m13 6 6 6-6 6" />
+                                    </svg>
+                                    <span><span class="match">res</span>tore</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 6h16" />
+                            <path d="M4 12h10" />
+                            <path d="M4 18h6" />
+                            <path d="m18 13 3 3-3 3" />
+                        </svg>
+                    </div>
                     <h3>Prefix Suggestions</h3>
-                    <p>Explore word suggestions while typing.</p>
-                </div>
+                    <p>Start typing and watch up to 10 matching words appear live, powered by Trie traversal.</p>
+                </article>
 
-                <div class="feature-card">
-                    <img src="image/bangla-meaning.png" alt="Bangla Meaning" class="feature-image">
+                <!-- Bangla Meaning -->
+                <article class="feature-card reveal">
+                    <div class="feature-visual" aria-hidden="true">
+                        <div class="bangla-mock">
+                            <div class="word">serendipity</div>
+                            <div class="bangla">আকস্মিক সৌভাগ্য</div>
+                            <div class="underline"></div>
+                        </div>
+                    </div>
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="m5 8 6 6" />
+                            <path d="m4 14 6-6 2-3" />
+                            <path d="M2 5h12" />
+                            <path d="M7 2h1" />
+                            <path d="m22 22-5-10-5 10" />
+                            <path d="M14 18h6" />
+                        </svg>
+                    </div>
                     <h3>Bangla Meaning</h3>
-                    <p>Discover Bangla meanings of English words.</p>
-                </div>
+                    <p>Clear, readable Bangla meanings rendered in a typography built for the script.</p>
+                </article>
 
-                <div class="feature-card">
-                    <img src="image/trie-hand.png" alt="Trie Data Structure" class="feature-image">
+                <!-- In-Memory Trie -->
+                <article class="feature-card reveal">
+                    <div class="feature-visual" aria-hidden="true">
+                        <div class="trie-mock">
+                            <svg viewBox="0 0 250 128" aria-hidden="true">
+                                <line class="edge" x1="30" y1="64" x2="62" y2="64" />
+                                <line class="edge" x1="82" y1="64" x2="108" y2="64" />
+                                <line class="edge" x1="128" y1="64" x2="156" y2="64" />
+                                <line class="edge" x1="176" y1="60" x2="204" y2="30" />
+                                <line class="edge" x1="176" y1="64" x2="204" y2="64" />
+                                <line class="edge" x1="176" y1="68" x2="204" y2="98" />
 
+                                <circle class="node" cx="22" cy="64" r="8" />
+                                <text x="22" y="67">•</text>
+
+                                <circle class="node" cx="72" cy="64" r="10" />
+                                <text x="72" y="67">r</text>
+
+                                <circle class="node" cx="118" cy="64" r="10" />
+                                <text x="118" y="67">e</text>
+
+                                <circle class="node active" cx="166" cy="64" r="10" />
+                                <text x="166" y="67" class="done" style="fill:#7ff2d8">s</text>
+
+                                <circle class="node done" cx="216" cy="30" r="10" />
+                                <text x="216" y="33" class="done">i</text>
+
+                                <circle class="node done" cx="216" cy="64" r="10" />
+                                <text x="216" y="67" class="done">u</text>
+
+                                <circle class="node done" cx="216" cy="98" r="10" />
+                                <text x="216" y="101" class="done">t</text>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="6" cy="5" r="2.5" />
+                            <circle cx="6" cy="19" r="2.5" />
+                            <circle cx="18" cy="12" r="2.5" />
+                            <path d="M6 7.5v9" />
+                            <path d="M8.5 5H13a3 3 0 0 1 3 3v1.5" />
+                            <path d="M8.5 19H13a3 3 0 0 0 3-3v-1.5" />
+                        </svg>
+                    </div>
                     <h3>In-Memory Trie</h3>
-                    <p>Efficient prefix search using C# Trie.</p>
-                </div>
+                    <p>25,000+ words loaded into a C# Trie at startup for prefix search in O(L) time.</p>
+                </article>
 
             </div>
-
         </section>
 
-
-
         <!-- ================= TECHNOLOGY STACK ================= -->
-        <section class="tech-section" id="tech-stack">
-
-            <h2>Technology Stack</h2>
-            <p class="section-description">
-                Technologies used to build SmartDictionary.
-            </p>
+        <section class="section tech-section" id="tech-stack">
+            <div class="section-head reveal">
+                <span class="section-eyebrow">Tech Stack</span>
+                <h2>Powered by a <span class="gradient-text">modern stack</span></h2>
+                <p class="section-description">
+                    Chosen to keep the backend lean, the data reliable, and the experience fast.
+                </p>
+            </div>
 
             <div class="tech-grid">
 
-                <!-- C# -->
-                <div class="tech-card">
-                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/csharp/csharp-original.svg"
-                        alt="C# Logo" class="tech-image">
-                    <h3>C#</h3>
-                    <p>Backend Language</p>
-                </div>
-
-                <!-- ASP.NET Core -->
-                <div class="tech-card">
-                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/dotnetcore/dotnetcore-original.svg"
-                        alt="ASP.NET Core Logo" class="tech-image">
-                    <h3>ASP.NET Core</h3>
-                    <p>Minimal API</p>
-                </div>
-
-                <!-- MySQL -->
-                <div class="tech-card">
-                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg"
-                        alt="MySQL Logo" class="tech-image">
-                    <h3>MySQL</h3>
-                    <p>TiDB Cloud Database</p>
-                </div>
-
-                <!-- Trie -->
-                <div class="tech-card">
-                    <img src="image/trie-hand.png" alt="Trie Data Structure" class="tech-image">
-                    <h3>Trie</h3>
-                    <p>Data Structure</p>
-                </div>
-
-                <!-- HTML, CSS & JavaScript -->
-                <div class="tech-card">
-                    <div class="tech-logos">
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg"
-                            alt="HTML Logo">
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg"
-                            alt="CSS Logo">
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg"
-                            alt="JavaScript Logo">
+                <div class="tech-card reveal">
+                    <div class="tech-logo">
+                        <img src="image/tech/csharp.svg"
+                            alt="C# logo" width="30" height="30">
                     </div>
-                    <h3>HTML, CSS & JS</h3>
-                    <p>Frontend</p>
+                    <div class="tech-info">
+                        <h3>C#</h3>
+                        <p>Backend language</p>
+                    </div>
                 </div>
 
-                <!-- Render -->
-                <div class="tech-card">
-                    <img src="https://cdn.simpleicons.org/render/46E3B7" alt="Render Logo" class="tech-image">
-                    <h3>Render</h3>
-                    <p>Deployment</p>
+                <div class="tech-card reveal">
+                    <div class="tech-logo">
+                        <img src="image/tech/dotnet.svg"
+                            alt="ASP.NET Core logo" width="30" height="30">
+                    </div>
+                    <div class="tech-info">
+                        <h3>ASP.NET Core</h3>
+                        <p>Minimal API</p>
+                    </div>
+                </div>
+
+                <div class="tech-card reveal">
+                    <div class="tech-logo">
+                        <img src="image/tech/mysql.svg"
+                            alt="MySQL logo" width="30" height="30">
+                    </div>
+                    <div class="tech-info">
+                        <h3>MySQL</h3>
+                        <p>TiDB Cloud database</p>
+                    </div>
+                </div>
+
+                <div class="tech-card reveal">
+                    <div class="tech-logo">
+                        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#4de0bd"
+                            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="6" cy="5" r="2.5" />
+                            <circle cx="6" cy="19" r="2.5" />
+                            <circle cx="18" cy="12" r="2.5" />
+                            <path d="M6 7.5v9" />
+                            <path d="M8.5 5H13a3 3 0 0 1 3 3v1.5" />
+                            <path d="M8.5 19H13a3 3 0 0 0 3-3v-1.5" />
+                        </svg>
+                    </div>
+                    <div class="tech-info">
+                        <h3>Trie</h3>
+                        <p>Data structure</p>
+                    </div>
+                </div>
+
+                <div class="tech-card reveal">
+                    <div class="tech-logo">
+                        <div class="tech-logos">
+                            <img src="image/tech/html5.svg"
+                                alt="HTML5 logo" width="22" height="22">
+                            <img src="image/tech/css3.svg"
+                                alt="CSS3 logo" width="22" height="22">
+                            <img src="image/tech/javascript.svg"
+                                alt="JavaScript logo" width="22" height="22">
+                        </div>
+                    </div>
+                    <div class="tech-info">
+                        <h3>HTML, CSS &amp; JS</h3>
+                        <p>Frontend</p>
+                    </div>
+                </div>
+
+                <div class="tech-card reveal">
+                    <div class="tech-logo">
+                        <img src="image/tech/render.svg" alt="Render logo"
+                            width="30" height="30">
+                    </div>
+                    <div class="tech-info">
+                        <h3>Render</h3>
+                        <p>Deployment</p>
+                    </div>
                 </div>
 
             </div>
-
         </section>
 
-
         <!-- ================= BACKEND HIGHLIGHTS ================= -->
-        <section class="backend-section" id="backend-highlights">
-
-            <h2>Backend Highlights</h2>
-
-            <p class="section-description">
-                Core backend implementations and data structure concepts behind SmartDictionary.
-            </p>
+        <section class="section backend-section" id="backend-highlights">
+            <div class="section-head reveal">
+                <span class="section-eyebrow">Backend Highlights</span>
+                <h2>Engineered with <span class="gradient-text">purpose</span></h2>
+                <p class="section-description">
+                    Core backend implementations and data structure concepts behind SmartDictionary.
+                </p>
+            </div>
 
             <div class="backend-grid">
 
-                <!-- RESTful API -->
-                <div class="backend-card">
+                <article class="backend-card reveal">
                     <div class="backend-icon">
-                        <i data-lucide="network"></i>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="9" />
+                            <path d="M3 12h18" />
+                            <path d="M12 3a15 15 0 0 1 0 18" />
+                            <path d="M12 3a15 15 0 0 0 0 18" />
+                        </svg>
                     </div>
                     <h3>RESTful API</h3>
                     <p>Developed REST API endpoints using ASP.NET Core Minimal API.</p>
-                </div>
+                </article>
 
-                <!-- CRUD Operations -->
-                <div class="backend-card">
+                <article class="backend-card reveal">
                     <div class="backend-icon">
-                        <i data-lucide="database"></i>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <ellipse cx="12" cy="5" rx="7" ry="3" />
+                            <path d="M5 5v7c0 1.7 3.1 3 7 3s7-1.3 7-3V5" />
+                            <path d="M5 12v7c0 1.7 3.1 3 7 3s7-1.3 7-3v-7" />
+                        </svg>
                     </div>
                     <h3>CRUD Operations</h3>
                     <p>Implemented Create, Read, Update and Delete operations for word management.</p>
-                </div>
+                </article>
 
-                <!-- Trie Implementation -->
-                <div class="backend-card">
+                <article class="backend-card reveal">
                     <div class="backend-icon">
-                        <i data-lucide="git-branch"></i>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="6" cy="5" r="2.5" />
+                            <circle cx="6" cy="19" r="2.5" />
+                            <circle cx="18" cy="12" r="2.5" />
+                            <path d="M6 7.5v9" />
+                            <path d="M8.5 5H13a3 3 0 0 1 3 3v1.5" />
+                            <path d="M8.5 19H13a3 3 0 0 0 3-3v-1.5" />
+                        </svg>
                     </div>
                     <h3>Trie Implementation</h3>
                     <p>Built an in-memory Trie for efficient word lookup and prefix searching.</p>
-                </div>
+                </article>
 
-                <!-- Recursive Traversal -->
-                <div class="backend-card">
+                <article class="backend-card reveal">
                     <div class="backend-icon">
-                        <i data-lucide="workflow"></i>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                            <rect x="14" y="14" width="7" height="7" rx="1.5" />
+                            <path d="M10 6.5h5a2 2 0 0 1 2 2V14" />
+                            <path d="M14 17.5h-5a2 2 0 0 1-2-2V10" />
+                        </svg>
                     </div>
                     <h3>Recursive Traversal</h3>
                     <p>Applied recursion for Trie traversal and word searching.</p>
-                </div>
+                </article>
 
-                <!-- Entity Framework Core -->
-                <div class="backend-card">
+                <article class="backend-card reveal">
                     <div class="backend-icon">
-                        <i data-lucide="layers"></i>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="m12 3 9 5-9 5-9-5 9-5z" />
+                            <path d="m3 12 9 5 9-5" />
+                            <path d="m3 16 9 5 9-5" />
+                        </svg>
                     </div>
                     <h3>Entity Framework Core</h3>
                     <p>Integrated the database using EF Core for data management.</p>
-                </div>
+                </article>
 
-                <!-- CSV Import -->
-                <div class="backend-card">
+                <article class="backend-card reveal">
                     <div class="backend-icon">
-                        <i data-lucide="file-spreadsheet"></i>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7z" />
+                            <path d="M14 2v5h5" />
+                            <path d="M9 13h6" />
+                            <path d="M9 17h6" />
+                            <path d="M9 9h1" />
+                        </svg>
                     </div>
                     <h3>CSV Data Import</h3>
                     <p>Used CsvHelper to import dictionary words in bulk from a CSV file.</p>
-                </div>
+                </article>
 
             </div>
-
         </section>
 
-        <!-- Lucide Icons CDN -->
-        <script src="https://unpkg.com/lucide@latest"></script>
+        <!-- ================= UNDER THE HOOD ================= -->
+        <section class="section hood-section" id="under-the-hood">
+            <div class="section-head reveal">
+                <span class="section-eyebrow">Under the Hood</span>
+                <h2>From keystroke to <span class="gradient-text">meaning</span></h2>
+                <p class="section-description">
+                    A simple request flow, backed by a Trie that turns dictionary lookups into O(L) operations.
+                </p>
+            </div>
 
-        <!-- Initialize Icons -->
-        <script>
-            lucide.createIcons();
-        </script>
+            <div class="hood-grid">
 
+                <!-- Architecture -->
+                <article class="hood-card reveal">
+                    <h3>Request Flow</h3>
+                    <p class="hood-note">How a search travels through the system</p>
 
-        <!-- ================= ABOUT PROJECT ================= -->
-        <section class="about-section" id="about">
+                    <div class="flow">
+                        <div class="flow-step">
+                            <div class="flow-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="2" y="4" width="20" height="13" rx="2" />
+                                    <path d="M8 21h8" />
+                                    <path d="M12 17v4" />
+                                </svg>
+                            </div>
+                            <div>
+                                <strong>Browser</strong>
+                                <small>HTML &middot; CSS &middot; JavaScript</small>
+                            </div>
+                        </div>
 
-            <h2>About SmartDictionary</h2>
+                        <div class="flow-connector"></div>
 
-            <p>
-                SmartDictionary is an English-to-Bangla dictionary application developed using C#, ASP.NET Core Minimal
-                API, and the Trie data structure. It stores over 25,000 English words with their Bangla meanings in a
-                MySQL-compatible database. At application startup, the words are loaded into an in-memory Trie, enabling
-                efficient word lookup and fast prefix-based suggestions. The application also features real-time search
-                suggestions, instant meaning retrieval, and a simple, user-friendly interface. It is designed to
-                demonstrate how data structures like Trie can be applied to solve real-world search problems
-                efficiently.
-            </p>
+                        <div class="flow-step highlight">
+                            <div class="flow-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="3" y="4" width="18" height="7" rx="2" />
+                                    <rect x="3" y="13" width="18" height="7" rx="2" />
+                                    <path d="M7 7.5h.01" />
+                                    <path d="M7 16.5h.01" />
+                                </svg>
+                            </div>
+                            <div>
+                                <strong>ASP.NET Core Minimal API</strong>
+                                <small>GET /api/word/find &middot; GET /api/word/suggestion</small>
+                            </div>
+                        </div>
 
-            <a href="https://github.com/Baishakh14/SmartDictionary" target="_blank" class="project-link">
-                Explore Source Code ↗
-            </a>
+                        <div class="flow-connector"></div>
 
+                        <div class="flow-branch">
+                            <div class="flow-step highlight">
+                                <div class="flow-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <circle cx="6" cy="5" r="2.5" />
+                                        <circle cx="6" cy="19" r="2.5" />
+                                        <circle cx="18" cy="12" r="2.5" />
+                                        <path d="M6 7.5v9" />
+                                        <path d="M8.5 5H13a3 3 0 0 1 3 3v1.5" />
+                                        <path d="M8.5 19H13a3 3 0 0 0 3-3v-1.5" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <strong>In-Memory Trie</strong>
+                                    <small>O(L) lookup &amp; live prefix suggestions</small>
+                                </div>
+                            </div>
+
+                            <div class="flow-step">
+                                <div class="flow-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <ellipse cx="12" cy="5" rx="7" ry="3" />
+                                        <path d="M5 5v7c0 1.7 3.1 3 7 3s7-1.3 7-3V5" />
+                                        <path d="M5 12v7c0 1.7 3.1 3 7 3s7-1.3 7-3v-7" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <strong>EF Core &rarr; TiDB Cloud</strong>
+                                    <small>Stores words, loaded into Trie at startup</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Complexity & Code -->
+                <article class="hood-card reveal">
+                    <h3>Search Complexity</h3>
+                    <p class="hood-note">N = total words &middot; L = length of the searched word</p>
+
+                    <ul class="complexity-list">
+                        <li class="best">
+                            <span>Trie Search</span>
+                            <code>O(L)</code>
+                        </li>
+                        <li>
+                            <span>Binary Search</span>
+                            <code>O(L log N)</code>
+                        </li>
+                        <li>
+                            <span>Linear Search</span>
+                            <code>O(N &times; L)</code>
+                        </li>
+                    </ul>
+
+                    <div class="code-card">
+                        <div class="code-head">
+                            <span></span><span></span><span></span>
+                            <em>Trie.cs</em>
+                        </div>
+                        <pre><code><span class="cm">// Traverse one node per character</span>
+<span class="kw">public string?</span> <span class="fn">find</span>(<span class="kw">string</span> s)
+{
+    Node now = root;
+    <span class="kw">foreach</span> (<span class="kw">char</span> it <span class="kw">in</span> s.ToLower())
+    {
+        <span class="kw">int</span> ind = it - <span class="str">'a'</span>;
+        <span class="kw">if</span> (now.next[ind] == <span class="kw">null</span>)
+            <span class="kw">return</span> <span class="str">"Not Found"</span>;
+        now = now.next[ind];
+    }
+    <span class="kw">return</span> now.count > 0 ? now.BanglaMeaning
+                               : <span class="str">"Not Found"</span>;
+}</code></pre>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- ================= ABOUT ================= -->
+        <section class="section about-section" id="about">
+            <div class="about-card reveal">
+                <span class="section-eyebrow">About the Project</span>
+                <h2>About <span class="gradient-text">SmartDictionary</span></h2>
+
+                <p>
+                    SmartDictionary is an English-to-Bangla dictionary application developed using <strong>C#</strong>,
+                    <strong>ASP.NET Core Minimal API</strong>, and the <strong>Trie data structure</strong>. It stores
+                    over 25,000 English words with their Bangla meanings in a MySQL-compatible database. At startup,
+                    the words are loaded into an in-memory Trie, enabling efficient lookup and fast prefix-based
+                    suggestions — turning theoretical DSA knowledge into a practical, real-world application.
+                </p>
+
+                <div class="about-tags">
+                    <span class="about-tag">C#</span>
+                    <span class="about-tag">ASP.NET Core</span>
+                    <span class="about-tag">Trie Data Structure</span>
+                    <span class="about-tag">EF Core</span>
+                    <span class="about-tag">MySQL / TiDB Cloud</span>
+                    <span class="about-tag">JavaScript</span>
+                </div>
+
+                <div class="about-actions">
+                    <a href="https://github.com/Baishakh14/SmartDictionary" target="_blank" rel="noopener"
+                        class="btn-primary">
+                        Explore Source Code
+                        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor"
+                            stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M7 17 17 7" />
+                            <path d="M8 7h9v9" />
+                        </svg>
+                    </a>
+                    <a href="https://baishakh-portfolio.onrender.com/" target="_blank" rel="noopener"
+                        class="btn-ghost">
+                        Visit Portfolio
+                        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor"
+                            stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M7 17 17 7" />
+                            <path d="M8 7h9v9" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
         </section>
 
     </main>
 
-
     <!-- ================= FOOTER ================= -->
     <footer class="footer">
-        <h3 class="footer-logo">
-            <img src="image/bangla-meaning.png" alt="SmartDictionary">
-            SmartDictionary
-        </h3>
-        <p>Words Made Smarter.</p>
-        <p>Built with C#, ASP.NET Core and Trie.</p>
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <a href="#home" class="brand" aria-label="SmartDictionary home">
+                    <span class="brand-mark" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                        </svg>
+                    </span>
+                    Smart<em>Dictionary</em>
+                </a>
+                <p>
+                    Words Made Smarter. Built with C#, ASP.NET Core and a Trie — <span class="bn">বাংলা অর্থ, এক নিমিষে।</span>
+                </p>
+            </div>
+
+            <div class="footer-cols">
+                <div class="footer-col">
+                    <h4>Explore</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#tech-stack">Tech Stack</a></li>
+                        <li><a href="#under-the-hood">Under the Hood</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Links</h4>
+                    <ul>
+                        <li><a href="https://github.com/Baishakh14/SmartDictionary" target="_blank"
+                                rel="noopener">GitHub Repository</a></li>
+                        <li><a href="https://github.com/Baishakh14" target="_blank" rel="noopener">GitHub Profile</a>
+                        </li>
+                        <li><a href="https://baishakh-portfolio.onrender.com/" target="_blank"
+                                rel="noopener">Portfolio</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 SmartDictionary. Built by <a href="https://baishakh-portfolio.onrender.com/"
+                    target="_blank" rel="noopener">Mahfiz Rahman Baishakh</a>.</p>
+            <p>Trie-powered &middot; O(L) lookup</p>
+        </div>
     </footer>
 
-
     <script src="js/dictionary.js"></script>
-
 </body>
 
 </html>

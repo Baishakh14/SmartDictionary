@@ -1,116 +1,83 @@
-
 /* ===============================
    BACKEND HIGHLIGHTS
 ================================ */
-
-.backend-section {
-    padding: 70px 5%;
-    text-align: center;
-    background-color: var(--bg-color);
-    transform: translateY(-100px);
-}
-
-/* Section Heading */
-.backend-section h2 {
-    color: var(--primary-color);
-    font-size: 32px;
-    margin-bottom: 15px;
-}
-
-/* Section Description */
-.backend-section .section-description {
-    color: var(--muted-color);
-    font-size: 16px;
-    max-width: 750px;
-    margin: 0 auto;
-    line-height: 1.7;
-}
-
-/* Backend Cards Grid */
 .backend-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 25px;
-    max-width: 1100px;
-    margin: 40px auto 0;
+    gap: 18px;
 }
 
-/* Individual Card */
 .backend-card {
-    padding: 30px 20px;
-    background-color: var(--card-color);
-    border: 1px solid var(--border-color);
-    border-radius: 12px;
-    text-align: center;
-    transition: 0.3s ease;
+    position: relative;
+    padding: 26px 24px;
+    text-align: left;
+    background: linear-gradient(180deg, rgba(19, 43, 45, 0.62), rgba(10, 26, 29, 0.72));
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    transition: transform 0.35s var(--ease), border-color 0.35s ease, box-shadow 0.35s ease;
 }
 
-/* Card Hover Effect */
+.backend-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(220px 120px at 0% 0%, rgba(77, 224, 189, 0.1), transparent 70%);
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    pointer-events: none;
+}
+
 .backend-card:hover {
-    transform: translateY(-6px);
-    border-color: var(--primary-color);
-    box-shadow: 0 8px 25px rgba(0, 255, 200, 0.08);
+    transform: translateY(-4px);
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow-glow);
 }
 
-/* Icon Container */
+.backend-card:hover::after {
+    opacity: 1;
+}
+
 .backend-icon {
-    width: 55px;
-    height: 55px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 0 auto 18px;
-    color: var(--primary-color);
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    margin-bottom: 16px;
+    border-radius: 12px;
+    border: 1px solid rgba(77, 224, 189, 0.24);
+    background: linear-gradient(135deg, rgba(77, 224, 189, 0.16), rgba(77, 224, 189, 0.04));
+    color: var(--primary);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
-/* Lucide Icons */
 .backend-icon svg {
-    width: 32px;
-    height: 32px;
-    stroke-width: 1.8;
+    width: 21px;
+    height: 21px;
 }
 
-/* Card Heading */
 .backend-card h3 {
-    color: var(--primary-color);
-    font-size: 18px;
-    margin-bottom: 12px;
+    margin-bottom: 8px;
+    color: var(--text);
+    font-size: 16.5px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
 }
 
-/* Card Description */
 .backend-card p {
-    color: var(--muted-color);
-    font-size: 14px;
-    line-height: 1.7;
-    margin: 0;
+    color: var(--muted);
+    font-size: 13.5px;
+    line-height: 1.65;
 }
-
-/* ===============================
-   RESPONSIVE DESIGN
-================================ */
 
 @media (max-width: 900px) {
     .backend-grid {
         grid-template-columns: repeat(2, 1fr);
-        gap: 20px;
     }
 }
 
-@media (max-width: 600px) {
-    .backend-section {
-        padding: 50px 5%;
-    }
-
-    .backend-section h2 {
-        font-size: 26px;
-    }
-
+@media (max-width: 560px) {
     .backend-grid {
         grid-template-columns: 1fr;
-        gap: 18px;
-    }
-
-    .backend-card {
-        padding: 25px 18px;
     }
 }

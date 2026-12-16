@@ -1,46 +1,72 @@
-
 /* ===============================
-   ABOUT PROJECT
+   ABOUT
 ================================ */
-
-.about-section {
-    max-width: 850px;
+.about-card {
+    position: relative;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 44px 40px;
     text-align: center;
-    transform: translateY(-100px);
+    background:
+        radial-gradient(420px 180px at 50% 0%, rgba(77, 224, 189, 0.12), transparent 70%),
+        linear-gradient(180deg, rgba(19, 43, 45, 0.7), rgba(10, 26, 29, 0.78));
+    border: 1px solid var(--border);
+    border-radius: 26px;
+    box-shadow: var(--shadow-soft), inset 0 1px 0 rgba(255, 255, 255, 0.05);
 }
 
-/* About Description */
-.about-section > p {
-    color: rgb(220, 229, 237);
-    transform: translateY(-10px);
-    max-width: 750px;
-    margin: 25px auto;
-    color: var(--muted-color);
-    font-size: 20px;
+.about-card h2 {
+    font-size: clamp(26px, 3.6vw, 36px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 18px;
+}
+
+.about-card > p {
+    max-width: 720px;
+    margin: 0 auto 20px;
+    color: var(--muted);
+    font-size: 15.5px;
     line-height: 1.9;
 }
 
-/* GitHub Project Link */
-.project-link {
-    transform: translateY(-20px);
-    display: inline-block;
-    margin-top: 15px;
-    padding: 12px 24px;
-    border: 1px solid var(--primary-color);
-    border-radius: 8px;
-    color: var(--primary-color);
-    font-weight: bold;
-    transition: 0.3s;
+.about-card > p strong {
+    color: var(--text);
+    font-weight: 600;
 }
 
-.project-link:hover {
-    background-color: var(--primary-color);
-    color: var(--bg-color);
+.about-tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 28px;
 }
 
-/* Mobile Responsive */
+.about-tag {
+    padding: 6px 13px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--muted);
+    font-size: 12.5px;
+    font-weight: 500;
+}
+
+.about-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
 @media (max-width: 600px) {
-    .about-section > p {
-        font-size: 14px;
+    .about-card {
+        padding: 30px 20px;
+    }
+
+    .about-card > p {
+        font-size: 14.5px;
     }
 }

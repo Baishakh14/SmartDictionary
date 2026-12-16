@@ -1,86 +1,243 @@
-
 /* ===============================
-   COMMON STYLES
+   DESIGN TOKENS & BASE
 ================================ */
-
-/* Color Variables */
 :root {
-    --bg-color: #0b1719;
-    --card-color: #142729;
-    --secondary-color: #1b3535;
+    --bg: #060f11;
+    --bg-soft: #0a181b;
+    --surface: rgba(16, 37, 39, 0.62);
+    --surface-solid: #0e2225;
+    --surface-hover: rgba(23, 51, 52, 0.72);
+    --border: rgba(125, 211, 193, 0.14);
+    --border-strong: rgba(125, 211, 193, 0.32);
 
-    --primary-color: #4de0bd;
-    --primary-hover: #35c9a7;
+    --primary: #4de0bd;
+    --primary-bright: #7ff2d8;
+    --primary-soft: rgba(77, 224, 189, 0.12);
 
-    --text-color: #e8f5f2;
-    --muted-color: #a9c5bf;
+    --text: #eefaf7;
+    --muted: #96b6af;
+    --muted-2: #6f8f89;
+    --danger: #ff9c9c;
 
-    --border-color: #315451;
+    --font-ui: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-bn: "Hind Siliguri", "Noto Sans Bengali", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+
+    --radius: 20px;
+    --radius-md: 14px;
+    --radius-sm: 10px;
+    --container: 1120px;
+
+    --shadow-soft: 0 24px 60px -28px rgba(0, 0, 0, 0.75);
+    --shadow-glow: 0 0 0 1px rgba(77, 224, 189, 0.18), 0 24px 70px -30px rgba(77, 224, 189, 0.35);
+
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Basic Reset */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-/* Page Background */
+[hidden] {
+    display: none !important;
+}
+
 html {
     scroll-behavior: smooth;
 }
 
 body {
+    position: relative;
     min-height: 100vh;
-    background-color: var(--bg-color);
-    color: var(--text-color);
-    font-family: Arial, sans-serif;
-    line-height: 1.6;
-    padding-top: 70px;
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--font-ui);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
 }
 
-/* Common Section Style */
-section {
-    width: 90%;
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 80px 0;
+/* Ambient background */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background:
+        radial-gradient(900px 520px at 50% -8%, rgba(77, 224, 189, 0.14), transparent 65%),
+        radial-gradient(700px 500px at 88% 22%, rgba(56, 148, 255, 0.07), transparent 60%),
+        radial-gradient(680px 500px at 8% 70%, rgba(77, 224, 189, 0.07), transparent 62%),
+        var(--bg);
 }
 
-/* Common Section Heading */
-section h2 {
-    text-align: center;
-    font-size: 30px;
-    color: var(--primary-color);
-    margin-bottom: 10px;
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+        linear-gradient(rgba(125, 211, 193, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(125, 211, 193, 0.045) 1px, transparent 1px);
+    background-size: 58px 58px;
+    -webkit-mask-image: radial-gradient(ellipse 90% 60% at 50% 0%, #000 10%, transparent 75%);
+    mask-image: radial-gradient(ellipse 90% 60% at 50% 0%, #000 10%, transparent 75%);
 }
 
-/* Common Section Description */
-.section-description {
-    text-align: center;
-    color: var(--muted-color);
-    margin-bottom: 40px;
+::selection {
+    background: rgba(77, 224, 189, 0.28);
+    color: var(--text);
 }
 
-/* Common Links */
 a {
     text-decoration: none;
     color: inherit;
 }
 
-/* Buttons */
 button {
     font-family: inherit;
     cursor: pointer;
 }
 
-/* Mobile Responsive */
-@media (max-width: 600px) {
-    section {
-        padding: 55px 0;
+img,
+svg {
+    display: block;
+}
+
+.bn {
+    font-family: var(--font-bn);
+}
+
+.gradient-text {
+    background: linear-gradient(120deg, var(--primary-bright) 0%, var(--primary) 45%, #9af5e2 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+/* Layout */
+.section {
+    width: min(var(--container), 90%);
+    margin: 0 auto;
+    padding: 96px 0;
+    scroll-margin-top: 84px;
+}
+
+.section-head {
+    max-width: 680px;
+    margin: 0 auto 52px;
+    text-align: center;
+}
+
+.section-eyebrow {
+    display: inline-block;
+    margin-bottom: 14px;
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+}
+
+.section-head h2 {
+    font-size: clamp(28px, 4vw, 40px);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    margin-bottom: 14px;
+}
+
+.section-description {
+    color: var(--muted);
+    font-size: 16px;
+}
+
+/* Buttons */
+.btn-primary,
+.btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 22px;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-weight: 600;
+    transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease),
+        background-color 0.25s var(--ease), border-color 0.25s var(--ease);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary-bright), var(--primary));
+    color: #052420;
+    box-shadow: 0 10px 30px -12px rgba(77, 224, 189, 0.65);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 36px -12px rgba(77, 224, 189, 0.75);
+}
+
+.btn-ghost {
+    border: 1px solid var(--border-strong);
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.btn-ghost:hover {
+    transform: translateY(-2px);
+    border-color: var(--primary);
+    color: var(--primary);
+    background: var(--primary-soft);
+}
+
+/* Focus visibility */
+:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+    border-radius: 6px;
+}
+
+/* Scroll reveal */
+.reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: none;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
     }
 
-    section h2 {
-        font-size: 25px;
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@media (max-width: 640px) {
+    .section {
+        padding: 68px 0;
+    }
+
+    .section-head {
+        margin-bottom: 36px;
     }
 }
